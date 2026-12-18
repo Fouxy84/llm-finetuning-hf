@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def data_root() -> Path:
-    return Path(os.environ.get("DATA_ROOT", "Z:/llm-finetuning-hf"))
+    return Path(os.environ.get("DATA_ROOT", r"Z:\essai_mlops\llm-finetuning-hf"))
 
 
 def resolve(p: str | Path) -> Path:

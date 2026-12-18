@@ -1,5 +1,5 @@
 # Fine-tuning SFT + LoRA d'un petit LLM open source.
-# Les chemins relatifs sont résolus par rapport à DATA_ROOT (par défaut Z:/llm-finetuning-hf).
+# Les chemins relatifs sont résolus par rapport à DATA_ROOT (par défaut Z:\essai_mlops\llm-finetuning-hf).
 
 run_name: qwen05b-rugby-sft
 model: Qwen/Qwen2.5-0.5B-Instruct      # tient sur un GPU de 8 Go en bf16 ; essaie ensuite 1.5B / 3B

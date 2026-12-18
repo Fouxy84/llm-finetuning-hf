@@ -6,10 +6,10 @@ Le modèle par défaut est `Qwen/Qwen2.5-0.5B-Instruct`, et le dataset d'exemple
 ## Pipeline
 
 ```
-CSV question/réponse ─▶ finetune.data ─▶ Z:/.../datasets/{train,eval}.jsonl
+CSV question/réponse ─▶ finetune.data ─▶ Z:\essai_mlops\llm-finetuning-hf\datasets\{train,eval}.jsonl
                                               │
                                               ▼
-                       finetune.train (SFTTrainer + LoRA) ─▶ Z:/.../outputs/<run>/final  (adaptateur, quelques Mo)
+                       finetune.train (SFTTrainer + LoRA) ─▶ Z:\essai_mlops\llm-finetuning-hf\outputs\<run>\final  (adaptateur, quelques Mo)
                                               │                         │
                                               ▼                         ▼
                        finetune.compare (base vs fine-tuné)      push_to_hub (Fouxy84/<repo>, privé)
@@ -18,10 +18,10 @@ CSV question/réponse ─▶ finetune.data ─▶ Z:/.../datasets/{train,eval}.j
 ## Données sur le NAS
 
 ```
-Z:/llm-finetuning-hf/            # DATA_ROOT
+Z:\essai_mlops\llm-finetuning-hf\            # DATA_ROOT
 ├── datasets/train.jsonl, eval.jsonl
 ├── outputs/<run_name>/          # checkpoints + adaptateur final
-└── hf_cache/                    # optionnel : HF_HOME=Z:/llm-finetuning-hf/hf_cache
+└── hf_cache/                    # optionnel : HF_HOME=Z:\essai_mlops\llm-finetuning-hf\hf_cache
 ```
 
 Le cache des modèles (`HF_HOME`) peut aussi aller sur le NAS, mais le chargement sera plus lent qu'en local. Avec un SSD local, garde le cache en local et mets seulement les datasets et les sorties sur `Z:`.
@@ -32,7 +32,7 @@ Le cache des modèles (`HF_HOME`) peut aussi aller sur le NAS, mais le chargemen
 python -m venv .venv; .venv\Scripts\activate
 pip install -e ".[dev]"            # installer d'abord torch avec CUDA : https://pytorch.org/get-started
 pytest
-$env:DATA_ROOT = "Z:/llm-finetuning-hf"
+$env:DATA_ROOT = "Z:\essai_mlops\llm-finetuning-hf"
 python -m finetune.data examples/rugby_qa.csv --system "Tu es un expert des règles du rugby."
 python -m finetune.train --config configs/sft_lora.yaml
 python -m finetune.compare --n 5
