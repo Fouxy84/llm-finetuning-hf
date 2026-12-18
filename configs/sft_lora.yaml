@@ -1,0 +1,37 @@
+# Fine-tuning SFT + LoRA d'un petit LLM open source.
+# Les chemins relatifs sont résolus par rapport à DATA_ROOT (par défaut Z:/llm-finetuning-hf).
+
+run_name: qwen05b-rugby-sft
+model: Qwen/Qwen2.5-0.5B-Instruct      # tient sur un GPU de 8 Go en bf16 ; essaie ensuite 1.5B / 3B
+
+data:
+  # Soit un JSONL local (format {"messages": [...]}, converti en prompt/completion :
+  # la perte n'est calculée que sur la réponse de l'assistant)…
+  train_file: datasets/train.jsonl
+  eval_file: datasets/eval.jsonl
+  # …soit un dataset du Hub (laisser vide pour utiliser les fichiers ci-dessus)
+  hub_dataset: null                   # ex. trl-lib/Capybara
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: all-linear
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_steps: 0.05                  # fraction (<1) ou nombre de pas (transformers 5)
+  max_length: 1024
+  logging_steps: 10
+  eval_strategy: epoch
+  save_strategy: epoch
+  report_to: none                     # "mlflow" ou "trackio" pour suivre les runs
+
+hub:
+  push_to_hub: false
+  repo_id: Fouxy84/qwen05b-rugby-sft  # créé au premier push (privé par défaut)
+  private: true
